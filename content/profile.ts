@@ -99,7 +99,7 @@ export const contact = {
 
 /** The hero thesis. First person, not resume voice. */
 export const positioning =
-  "I take backend systems that do one thing slowly and rebuild them to do many things fast.";
+  "Rebuilds slow backend systems into fast, scalable microservices.";
 
 /**
  * The four questions a recruiter screens on, answered above the fold. Kept in
@@ -107,15 +107,15 @@ export const positioning =
  * not marketing.
  */
 export const heroFacts: { term: string; detail: string }[] = [
-  { term: "Experience", detail: "7 years — Java, Spring Boot, distributed systems" },
-  { term: "Focus", detail: "Backend services · Kafka · REST APIs · AWS" },
-  { term: "Studying", detail: "M.S. Software Engineering, SJSU — May 2027" },
-  { term: "Available", detail: "Internships now · Full-time May 2027" },
+  { term: "Specialty", detail: "Backend services · Microservices · Kafka · REST APIs · AWS" },
+  { term: "Impact", detail: "75% latency improvement · 60% database query improvement" },
+  { term: "Now", detail: "M.S. Software Engineering, SJSU — May 2027" },
+  { term: "Open to", detail: "Internships now · Full-time May 2027" },
 ];
 
 /** All that survives of the old two-paragraph About. The best line, kept. */
 export const intro =
-  "Seven years in the part of the stack where throughput, correctness, and 2 a.m. pages live — now doing an M.S. at San José State and building the things I used to only maintain.";
+  "Seven years building backend systems where throughput and reliability matter. Currently pursuing an M.S. at SJSU while designing production systems.";
 
 /**
  * What kind of engineer she is, answered in three cards. Each proof anchors
@@ -127,18 +127,18 @@ export const focusAreas: {
   proof: Link;
 }[] = [
   {
-    title: "Decompose monoliths",
-    body: "Find the seams in an application that grew too big, and split it into services that talk over a queue.",
+    title: "Monolith to microservices",
+    body: "Split large applications into services that communicate via queues.",
     proof: { label: "20 min → 5 min", href: "#work-kafka" },
   },
   {
-    title: "Build and operate services",
-    body: "REST APIs with authentication and authorization, production debugging, and the tests and dashboards that keep them honest.",
+    title: "Design reliable APIs",
+    body: "Build REST APIs with auth, production monitoring, and comprehensive tests.",
     proof: { label: "200+ tests written", href: "#work-accenture" },
   },
   {
-    title: "Ship infrastructure as code",
-    body: "Serverless architectures described entirely in Terraform and deployed through CI/CD.",
+    title: "Infrastructure as code",
+    body: "Deploy serverless systems entirely through Terraform and CI/CD.",
     proof: { label: "5+ AWS services in IaC", href: "#work-serverless" },
   },
 ];
@@ -263,8 +263,8 @@ export const work: WorkItem[] = [
     end: "Nov 2022",
     endYear: 2022,
     headline:
-      "Java services over Oracle, MongoDB, Postgres and IBM DB2, running on Azure and watched through Splunk and Dynatrace.",
-    result: { value: "200+", label: "unit tests written" },
+      "Enterprise backend services across four databases (Oracle, MongoDB, Postgres, DB2) on Azure with comprehensive monitoring.",
+    result: { value: "60%", label: "MongoDB response time improvement (5s → 2s)" },
     tech: [
       "Java",
       "Oracle SQL",

@@ -167,3 +167,14 @@ details[open] .disclosure-caret {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Bento grid refinements
+--------------------------------------------------------------------------- */
+
+@media (min-width: 640px) {
+  .bento-grid {
+    display: grid;
+    grid-auto-flow: dense;
+  }
+}

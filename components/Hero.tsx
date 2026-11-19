@@ -23,20 +23,31 @@ export default function Hero() {
         {positioning}
       </p>
 
-      {/* The one artifact. Before in faint ink, after in accent. */}
+      {/* Two key metrics: achievement headlines. */}
       <div className="mt-11 border-t border-rule pt-6">
-        <p className="font-mono text-[clamp(1.5rem,5vw,2.25rem)] leading-none tracking-tight">
-          <span className="text-ink-faint">20 min</span>
-          {/* This arrow carries meaning, so it gets a legible tone, not a hairline one. */}
-          <span className="mx-3 text-ink-faint" aria-hidden="true">
-            →
-          </span>
-          <span className="text-accent">5 min</span>
-        </p>
-        <p className="label mt-4 max-w-[68ch] text-[0.72rem] leading-[1.7] text-ink-muted">
-          Queued message processing, after rebuilding a Java monolith into Kafka
-          services at LTIMindtree
-        </p>
+        <div className="grid gap-6 sm:grid-cols-2">
+          {/* LTIMindtree: 75% improvement */}
+          <div>
+            <p className="font-mono text-[clamp(1.5rem,5vw,2.25rem)] leading-none tracking-tight text-accent">
+              75%
+            </p>
+            <p className="label mt-3 text-ink-faint">Latency improvement</p>
+            <p className="text-[0.98rem] leading-[1.6] text-ink-muted mt-2 max-w-[48ch]">
+              Monolith to Kafka microservices at LTIMindtree
+            </p>
+          </div>
+
+          {/* Accenture: 60% improvement */}
+          <div>
+            <p className="font-mono text-[clamp(1.5rem,5vw,2.25rem)] leading-none tracking-tight text-accent">
+              60%
+            </p>
+            <p className="label mt-3 text-ink-faint">Database query improvement</p>
+            <p className="text-[0.98rem] leading-[1.6] text-ink-muted mt-2 max-w-[48ch]">
+              Enterprise backend optimization at Accenture
+            </p>
+          </div>
+        </div>
       </div>
 
       {/*
