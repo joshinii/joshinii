@@ -65,6 +65,12 @@ export default function Nav() {
 
         <div className="ml-auto flex items-center gap-5 lg:ml-8">
           <a
+            href="/architecture"
+            className="label text-ink-muted transition-colors hover:text-accent"
+          >
+            Architecture
+          </a>
+          <a
             href={contact.resume}
             download
             className="label text-ink-muted transition-colors hover:text-accent"

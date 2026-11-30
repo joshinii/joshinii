@@ -1,23 +1,21 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Career from "@/components/Career";
-import ImpactHighlights from "@/components/ImpactHighlights";
 import Focus from "@/components/Focus";
 import Work from "@/components/Work";
-import ResearchSection from "@/components/ResearchSection";
 import Background from "@/components/Background";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 /**
- * Reading order: context, then capability, then proof.
+ * Streamlined reading order: identity, career progression, then detailed proof.
  *
- * Career provides the trajectory. Impact Highlights frontloads the strongest
- * achievements (75% and 60% improvements) for recruiter impact. Focus explains
- * what kind of engineer, and Work supplies the full evidence.
- *
- * Sections are full-bleed so each can carry its own background tone, and each
- * applies the max-width container itself (see components/Section.tsx).
+ * Hero: Who you are + key metrics (impact in header)
+ * Career: Career progression + research + open source (clickable cards link to work)
+ * Focus: What kind of engineer
+ * Work: Full evidence, differentiated by type (industry vs projects)
+ * Background: Education + certs
+ * Contact: Call to action
  */
 export default function Home() {
   return (
@@ -26,10 +24,8 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Career />
-        <ImpactHighlights />
         <Focus />
         <Work />
-        <ResearchSection />
         <Background />
         <Contact />
       </main>

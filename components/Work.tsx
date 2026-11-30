@@ -28,6 +28,9 @@ export default function Work() {
     ? work.filter((item) => item.topics.includes(topic))
     : work;
 
+  const roles = shown.filter((item) => item.kind === "role");
+  const projects = shown.filter((item) => item.kind === "project");
+
   /**
    * Filtered-out items leave the DOM, which silently turns the Focus section's
    * proof links (`#work-kafka` and friends) into no-ops whenever the active chip
@@ -83,7 +86,7 @@ export default function Work() {
             onClick={() => setTopic(null)}
             className={chip(topic === null)}
           >
-            Everything
+            All
           </button>
           {filterTopics.map((t) => (
             <button
@@ -105,19 +108,37 @@ export default function Work() {
         >
           {topic
             ? `${shown.length} of ${work.length} — ${topic}`
-            : `${work.length} items, strongest first`}
+            : `${shown.length} items, strongest first`}
         </p>
       </div>
 
-      {/*
-        Filtered-out items leave the DOM rather than hiding, so Ctrl+F and
-        screen readers agree with what's on screen.
-      */}
-      <ol className="mt-14 space-y-16">
-        {shown.map((item) => (
-          <WorkItem key={item.id} item={item} />
-        ))}
-      </ol>
+      {/* Professional Experience */}
+      {roles.length > 0 && (
+        <div className="mt-14">
+          <h3 className="mb-8 font-display text-lg font-medium text-ink">
+            Professional Experience
+          </h3>
+          <ol className="space-y-16">
+            {roles.map((item) => (
+              <WorkItem key={item.id} item={item} />
+            ))}
+          </ol>
+        </div>
+      )}
+
+      {/* Research & Projects */}
+      {projects.length > 0 && (
+        <div className={roles.length > 0 ? "mt-16" : "mt-14"}>
+          <h3 className="mb-8 font-display text-lg font-medium text-ink">
+            Research & Projects
+          </h3>
+          <ol className="space-y-16">
+            {projects.map((item) => (
+              <WorkItem key={item.id} item={item} />
+            ))}
+          </ol>
+        </div>
+      )}
 
       <p className="mt-16 max-w-[64ch] border-t border-rule pt-5 font-mono text-[0.72rem] leading-[1.9] text-ink-faint">
         <span className="label mr-2 text-ink-muted">Also</span>

@@ -51,6 +51,8 @@ export type WorkItem = {
   /** The bullets. Collapsed behind the expander; never load-bearing. */
   detail: string[];
   diagram?: "kafka" | "cs30";
+  /** Architecture layers this project spans (for system architecture portfolio). */
+  architectureLayers?: Array<"frontend" | "backend" | "ai-ml" | "infrastructure">;
   links: Link[];
 };
 
@@ -179,6 +181,7 @@ export const work: WorkItem[] = [
       "Added wasmJs web support and shipped performance work — gzip and cache-control tuning.",
     ],
     diagram: "cs30",
+    architectureLayers: ["frontend", "backend", "infrastructure"],
     links: [],
   },
   {
@@ -203,6 +206,7 @@ export const work: WorkItem[] = [
       "Converted legacy MVC screens to Angular for a banking application, delivering two full screen conversions as a full-stack individual contributor.",
     ],
     diagram: "kafka",
+    architectureLayers: ["frontend", "backend", "infrastructure"],
     links: [],
   },
   {
@@ -231,6 +235,7 @@ export const work: WorkItem[] = [
       "Optimized inference with ONNX Runtime so the model runs efficiently on CPU inside a Lambda's constraints.",
       "Automated model export, infrastructure provisioning, and deployment with GitHub Actions.",
     ],
+    architectureLayers: ["ai-ml", "infrastructure"],
     links: [],
   },
   {
@@ -250,6 +255,7 @@ export const work: WorkItem[] = [
       "Used LLM-based detection to flag sensitive information mid-prompt, before submission.",
       "Kept the whole pipeline local — no analysis leaves the device, which is the only way a tool like this is trustworthy.",
     ],
+    architectureLayers: ["frontend", "ai-ml"],
     links: [],
   },
   {
@@ -284,6 +290,7 @@ export const work: WorkItem[] = [
       "Wrote 200+ unit tests in JUnit and Jasmine, plus functional and integration testing across backend, frontend, and database layers.",
       "Worked across the stack as a senior contributor — modernized legacy GWT screens to Angular, ran sprint planning for the team, and delivered 2–3 stories per sprint end to end.",
     ],
+    architectureLayers: ["frontend", "backend", "infrastructure"],
     links: [],
   },
   {
@@ -304,6 +311,7 @@ export const work: WorkItem[] = [
       "Built the pipeline for cleaning, feature engineering, and statistical analysis.",
       "Identified statistically significant mental health trends across worker cohorts.",
     ],
+    architectureLayers: ["backend"],
     links: [],
   },
   {
@@ -325,6 +333,7 @@ export const work: WorkItem[] = [
       "Wrote maintainable, secure code to standard design practices, and handled production support and issue resolution.",
       "Built early foundations in Java, MySQL, Python, and AngularJS.",
     ],
+    architectureLayers: ["frontend", "backend"],
     links: [],
   },
 ];
@@ -383,16 +392,11 @@ export const alsoWorkedWith = [
  * a sequence indicator, not a time-scale chart. `dates` is a literal string
  * because the M.S. has no start date on record.
  */
-export const career: { org: string; title: string; dates: string; current?: boolean }[] = [
-  { org: "Infosys", title: "Senior System Engineer", dates: "2017 — 2019" },
-  { org: "Accenture", title: "App Development Senior Analyst", dates: "2020 — 2022" },
-  { org: "LTIMindtree", title: "Specialist Software Engineer", dates: "2022 — 2024" },
-  {
-    org: "San José State University",
-    title: "M.S. Software Engineering",
-    dates: "→ May 2027",
-    current: true,
-  },
+export const career: { org: string; title: string; dates: string; current?: boolean; workId?: string }[] = [
+  { org: "Infosys", title: "Senior System Engineer", dates: "2017 — 2019", workId: "infosys" },
+  { org: "Accenture", title: "App Development Senior Analyst", dates: "2020 — 2022", workId: "accenture" },
+  { org: "LTIMindtree", title: "Specialist Software Engineer", dates: "2022 — 2024", workId: "kafka" },
+  { org: "San José State University", title: "Research: CS30 Lab", dates: "2026 →", current: true, workId: "cs30" },
 ];
 
 export const education: Study[] = [
@@ -432,6 +436,24 @@ export const activities = [
     end: "Aug 2025",
     detail:
       "Mentored student teams building web projects, guiding architecture, implementation, and delivery.",
+  },
+];
+
+export const openSource = [
+  {
+    project: "Apache Maven Resolver",
+    contribution: "Fixed resource leak in DependencyGraphParser",
+    pr: "https://github.com/apache/maven-resolver/pull/2018",
+  },
+  {
+    project: "Apache Maven Surefire",
+    contribution: "Clarified Javadoc for reporter configuration",
+    pr: "https://github.com/apache/maven-surefire/pull/3410",
+  },
+  {
+    project: "Highlights",
+    contribution: "Performance and UX improvements",
+    pr: "https://github.com/SnipMeDev/Highlights/pull/79",
   },
 ];
 
